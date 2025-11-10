@@ -1,0 +1,507 @@
+{
+  "app": {
+    "name": "Ministry of Oman - Library Management System",
+    "shortName": "FOLIO LMS",
+    "version": "v1.0.0"
+  },
+  "common": {
+    "welcome": "Welcome",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "filter": "Filter",
+    "export": "Export",
+    "import": "Import",
+    "close": "Close",
+    "submit": "Submit",
+    "reset": "Reset",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "next": "Next",
+    "previous": "Previous",
+    "actions": "Actions",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "date": "Date",
+    "time": "Time",
+    "details": "Details",
+    "view": "View",
+    "print": "Print",
+    "download": "Download",
+    "upload": "Upload",
+    "required": "Required",
+    "optional": "Optional",
+    "all": "All",
+    "none": "None",
+    "select": "Select",
+    "selected": "Selected",
+    "total": "Total",
+    "language": "Language",
+    "languageNames": {
+      "english": "English - إنجليزي",
+      "arabic": "العربية - Arabic"
+    },
+    "theme": "Theme",
+    "settings": "Settings",
+    "help": "Help",
+    "logout": "Logout",
+    "profile": "Profile",
+    "notifications": "Notifications",
+    "back": "Back",
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "error": "Error",
+    "refresh": "Refresh"
+  },
+  "auth": {
+    "login": "Login",
+    "username": "Username",
+    "password": "Password",
+    "rememberMe": "Remember Me",
+    "forgotPassword": "Forgot Password?",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "loginSuccess": "Login successful",
+    "loginError": "Invalid username or password",
+    "sessionExpired": "Your session has expired. Please login again.",
+    "unauthorized": "You are not authorized to access this resource",
+    "welcomeBack": "Welcome back!",
+    "pleaseLogin": "Please sign in to continue",
+    "invalidCredentials": "Invalid credentials provided",
+    "accountLocked": "Your account has been locked. Contact administrator.",
+    "tooManyAttempts": "Too many login attempts. Please try again later."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "inventory": "Inventory",
+    "catalog": "Catalog",
+    "circulation": "Circulation",
+    "checkOut": "Check Out",
+    "checkIn": "Check In",
+    "requests": "Requests",
+    "users": "Users",
+    "patrons": "Patrons",
+    "staff": "Staff",
+    "acquisitions": "Acquisitions",
+    "orders": "Orders",
+    "invoices": "Invoices",
+    "fees": "Fees & Fines",
+    "courses": "Course Reserves",
+    "reports": "Reports",
+    "settings": "Settings",
+    "administration": "Administration",
+    "audit": "Audit Logs",
+    "search": "Search",
+    "books": "Books",
+    "roles": "Roles",
+    "patronGroups": "Patron Groups",
+    "auditLogs": "Audit Logs",
+    "myLoans": "My Loans"
+  },
+  "roles": {
+    "system": {
+      "Administrator": "Administrator",
+      "Librarian": "Librarian",
+      "Cataloger": "Cataloger",
+      "Circulation Staff": "Circulation Staff",
+      "Patron": "Patron"
+    },
+    "desc": {
+      "Administrator": "Full system access and configuration",
+      "Librarian": "Manage library operations and resources",
+      "Cataloger": "Create and manage catalog records",
+      "Circulation Staff": "Handle checkouts, checkins and loans",
+      "Patron": "Library patron with borrowing privileges"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "System Overview",
+    "welcome": "Welcome to FOLIO LMS",
+    "overview": "System Overview",
+    "statistics": "Statistics",
+    "recentActivity": "Recent Activity",
+    "quickActions": "Quick Actions",
+    "systemStatus": "System Status",
+    "totalItems": "Total Items",
+    "activeLoans": "Active Loans",
+    "overdueItems": "Overdue Items",
+    "totalPatrons": "Total Patrons",
+    "pendingRequests": "Pending Requests",
+    "todayCheckouts": "Today's Check-outs",
+    "todayReturns": "Today's Returns",
+    "outstandingFees": "Outstanding Fees",
+    "refresh": "Refresh",
+    "error": "Error loading dashboard data"
+  },
+  "stats": {
+    "totalItems": "Total Items",
+    "totalUsers": "Total Users",
+    "activeLoans": "Active Loans",
+    "overdueItems": "Overdue Items",
+    "totalItems.desc": "Total items in catalog",
+    "totalUsers.desc": "Total registered users",
+    "activeLoans.desc": "Currently checked out",
+    "overdueItems.desc": "Items past due date"
+  },
+  "login": {
+    "title": "Login",
+    "subtitle": "Sign in to your library account",
+    "username": "Username",
+    "password": "Password",
+    "signIn": "Sign In",
+    "signingIn": "Signing in...",
+    "success": "Login successful! Welcome back.",
+    "defaultCreds": "Default Test Credentials",
+    "admin": "Admin",
+    "patron": "Patron",
+    "error": {
+      "failed": "Login failed. Please check your credentials."
+    }
+  },
+  "quickActions": {
+    "manageUsers": "Manage Users",
+    "addItem": "Add Item",
+    "checkoutItem": "Checkout Item",
+    "checkout": "Checkout Items",
+    "checkout.desc": "Process checkouts and returns",
+    "addItem.desc": "Add new items to catalog",
+    "manageUsers.desc": "Manage library users and patrons",
+    "goTo": "Go to"
+  },
+  "activity": {
+    "recentLoans": "Recent Loans",
+    "noLoans": "No recent loan activity",
+    "active": "Active",
+    "user": "User",
+    "due": "Due"
+  },
+  "system": {
+    "status": "System Status",
+    "apiStatus": "API Service",
+    "apiStatus.desc": "All systems operational",
+    "database": "Database",
+    "database.desc": "Connected and responsive",
+    "cache": "Cache Service",
+    "cache.desc": "Running optimally",
+    "overdue": "Attention Required",
+    "overdue.desc": "items need attention"
+  },
+  "circulation.recent": {
+    "unknownItem": "Unknown"
+  },
+  "search": {
+    "title": "Catalog Search",
+    "subtitle": "Search the library catalog",
+    "placeholder": "Search by title, author, ISBN, or keyword...",
+    "button": {
+      "search": "Search",
+      "showFilters": "Show Filters",
+      "hideFilters": "Hide Filters"
+    },
+    "filters": {
+      "title": "Filters",
+      "clearAll": "Clear All",
+      "publicationYear": "Publication Year",
+      "from": "From",
+      "to": "To",
+      "instanceType": "Type",
+      "language": "Language",
+      "subject": "Subject",
+      "applyFilters": "Apply Filters"
+    },
+    "results": {
+      "showing": "Showing",
+      "to": "to",
+      "of": "of",
+      "results": "results",
+      "for": "for",
+      "authors": "Authors",
+      "edition": "Edition",
+      "year": "Year",
+      "publisher": "Publisher",
+      "languages": "Languages"
+    },
+    "noResults": {
+      "title": "No results found",
+      "withQuery": "No results found for",
+      "enterQuery": "Enter a search term to begin"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "error": {
+      "serviceUnavailable": "Search Service Unavailable",
+      "serviceMessage": "The search service is currently unavailable. You can still browse the catalog or please try again soon",
+      "retryConnection": "Retry Connection",
+      "genericMessage": "An error occurred while performing the search. Please try again."
+    },
+    "retryLater": "Retry later"
+  },
+  "inventory": {
+    "title": "Title",
+    "instances": "Instances",
+    "holdings": "Holdings",
+    "items": "Items",
+    "addInstance": "Add Instance",
+    "editInstance": "Edit Instance",
+    "viewInstance": "View Instance",
+    "searchCatalog": "Search Catalog",
+    "isbn": "ISBN",
+    "author": "Author",
+    "publisher": "Publisher",
+    "publicationYear": "Publication Year",
+    "callNumber": "Call Number",
+    "barcode": "Barcode",
+    "status": "Status",
+    "available": "Available",
+    "checkedOut": "Checked Out",
+    "onHold": "On Hold",
+    "inTransit": "In Transit",
+    "missing": "Missing",
+    "location": "Location",
+    "hub": {
+      "title": "Inventory Hub",
+      "subtitle": "Manage your library collection"
+    },
+    "tabs": {
+      "instances": "Instances",
+      "instances.desc": "Bibliographic records",
+      "holdings": "Holdings",
+      "holdings.desc": "Location and availability",
+      "items": "Items",
+      "items.desc": "Individual copies"
+    },
+    "subtitle": "Browse and manage library resources",
+    "newInstance": "New Instance",
+    "noInstances": "No instances found",
+    "noInstances.desc": "Start by creating a new instance",
+    "searchPlaceholder": "Search instances..."
+  },
+  "circulation": {
+    "title": "Circulation",
+    "subtitle": "Check-out, Check-in, and Loan Management",
+    "checkOut": "Check Out",
+    "checkIn": "Check In",
+    "renew": {
+      "title": "Renew"
+    },
+    "scanBarcode": "Scan Barcode",
+    "enterBarcode": "Enter Barcode",
+    "patronBarcode": "Patron Barcode",
+    "itemBarcode": "Item Barcode",
+    "dueDate": "Due Date",
+    "returnDate": "Return Date",
+    "loanDate": "Loan Date",
+    "overdueBy": "Overdue by",
+    "days": "days",
+    "checkOutSuccess": "Item checked out successfully",
+    "checkInSuccess": "Item checked in successfully",
+    "renewSuccess": "Item renewed successfully",
+    "itemNotFound": "Item not found",
+    "patronNotFound": "Patron not found",
+    "itemAlreadyCheckedOut": "Item is already checked out",
+    "maxRenewalsReached": "Maximum renewals reached",
+    "outstandingFees": "Patron has outstanding fees",
+    "tabs": {
+      "checkout": "Check-Out",
+      "loans": "Active Loans",
+      "requests": "Requests"
+    },
+    "checkout": {
+      "title": "Check Out",
+      "userBarcode": "User Barcode",
+      "itemBarcode": "Item Barcode",
+      "button": "Check Out"
+    },
+    "checkin": {
+      "title": "Check In"
+    },
+    "instructions": {
+      "title": "Instructions",
+      "scanner": "Use a barcode scanner for faster processing",
+      "checkout": "Enter user barcode, then scan items to check out",
+      "checkin": "Scan returned items to check them in",
+      "renew": "Select items to renew their loan period",
+      "recent": "Recent transactions will appear here"
+    },
+    "recentTransactions": "Recent Transactions",
+    "noTransactions": "No recent transactions"
+  },
+  "users": {
+    "title": "Users",
+    "subtitle": "Manage system users and permissions",
+    "addUser": "Add User",
+    "editUser": "Edit User",
+    "userDetails": "User Details",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "userType": "User Type",
+    "staff": "Staff",
+    "patron": "Patron",
+    "patronGroup": "Patron Group",
+    "roles": "Roles",
+    "permissions": "Permissions",
+    "active": "Active",
+    "inactive": "Inactive",
+    "lastLogin": "Last Login",
+    "createdDate": "Created Date",
+    "newUser": "New User",
+    "searchPlaceholder": "Search users by name, email, or username...",
+    "filters": "Filters",
+    "status": {
+      "all": "All Status",
+      "activeOnly": "Active Only",
+      "inactiveOnly": "Inactive Only",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "type": {
+      "all": "All Types",
+      "patron": "Patron",
+      "staff": "Staff"
+    },
+    "username": "Username",
+    "name": "Name",
+    "barcode": "Barcode",
+    "actions": "Actions",
+    "noUsers": "No users found",
+    "noUsers.desc": "No users match your search criteria",
+    "pagination": {
+      "showing": "Page",
+      "totalUsers": "total users"
+    },
+    "createUser": "Create User",
+    "viewUser": "View User Details",
+    "viewUser.desc": "View user information",
+    "form": {
+      "fillRequired": "Fill in the required fields"
+    },
+    "button": {
+      "create": "Create User",
+      "update": "Update User"
+    },
+    "deleteConfirm": "Delete User",
+    "deleteWarning": "Are you sure you want to delete this user? This action cannot be undone."
+  },
+  "patronGroups": {
+    "title": "All Patron Groups"
+  },
+  "fees": {
+    "title": "Fees & Fines",
+    "feeType": "Fee Type",
+    "amount": "Amount",
+    "balance": "Balance",
+    "paid": "Paid",
+    "waived": "Waived",
+    "payFee": "Pay Fee",
+    "waiveFee": "Waive Fee",
+    "paymentHistory": "Payment History",
+    "outstandingFees": "Outstanding Fees",
+    "overdueFine": "Overdue Fine",
+    "lostItemFee": "Lost Item Fee",
+    "damageFee": "Damage Fee",
+    "processingFee": "Processing Fee",
+    "subtitle": "Manage fines and fees",
+    "filters": {
+      "allStatuses": "All Statuses",
+      "allTypes": "All Types"
+    },
+    "noFees": "No fees found",
+    "noFeesMatchingCriteria": "No fees match your criteria",
+    "authenticated": "Authenticated",
+    "newFee": "New Fee"
+  },
+  "errors": {
+    "genericError": "An error occurred. Please try again.",
+    "networkError": "Network error. Please check your connection.",
+    "serverError": "Server error. Please try again later.",
+    "notFound": "The requested resource was not found.",
+    "forbidden": "You don't have permission to access this resource.",
+    "unauthorized": "Please login to continue.",
+    "validationError": "Please check your input and try again.",
+    "timeout": "Request timed out. Please try again.",
+    "unknownError": "An unknown error occurred.",
+    "loadingFailed": "Failed to load data.",
+    "saveFailed": "Failed to save changes.",
+    "deleteFailed": "Failed to delete item."
+  },
+  "validation": {
+    "required": "This field is required",
+    "invalidEmail": "Please enter a valid email address",
+    "invalidPhone": "Please enter a valid phone number",
+    "passwordTooShort": "Password must be at least 8 characters",
+    "passwordsMustMatch": "Passwords must match",
+    "invalidDate": "Please enter a valid date",
+    "invalidNumber": "Please enter a valid number",
+    "minLength": "Minimum length is {{count}} characters",
+    "maxLength": "Maximum length is {{count}} characters",
+    "min": "Minimum value is {{count}}",
+    "max": "Maximum value is {{count}}"
+  },
+  "notifications": {
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Information",
+    "saved": "Saved successfully",
+    "deleted": "Deleted successfully",
+    "updated": "Updated successfully",
+    "noNotifications": "No new notifications"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Configure system settings",
+    "tabs": {
+      "locations": "Locations",
+      "libraries": "Libraries",
+      "feePolicy": "Fee Policies",
+      "loanPolicies": "Loan Policies",
+      "feePolicies": "Fee Policies"
+    }
+  },
+  "locations": {
+    "title": "Locations",
+    "new": "New Location",
+    "filterByLibrary": "Filter by Library",
+    "allLibraries": "All Libraries",
+    "filterByStatus": "Filter by Status",
+    "allStatuses": "All Statuses",
+    "noLocations": "No locations found",
+    "noLocations.desc": "Create your first location",
+    "subtitle": "Manage library locations"
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Generate and view reports",
+    "generateReport": "Generate Report",
+    "generateDesc": "Create reports for analysis",
+    "form": {
+      "reportType": "Report Type",
+      "exportFormat": "Export Format",
+      "startDate": "Start Date",
+      "endDate": "End Date"
+    },
+    "types": {
+      "circulation": "Circulation Report"
+    },
+    "formats": {
+      "csv": "CSV"
+    },
+    "generate": "Generate",
+    "titles": {
+      "circulation": "Circulation Statistics"
+    }
+  }
+}

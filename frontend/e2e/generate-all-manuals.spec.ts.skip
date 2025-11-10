@@ -1,0 +1,593 @@
+import { test, Page } from '@playwright/test';
+import * as fs from 'fs';
+
+const SCREENSHOT_DIR = 'docs/user-manual/screenshots';
+const MANUAL_DIR = 'docs/user-manual/en';
+
+// Helper to login
+async function login(page: Page) {
+  await page.goto('http://localhost:3000');
+  await page.waitForLoadState('networkidle');
+  await page.fill('input[name="username"], input[placeholder*="username" i]', 'admin');
+  await page.fill('input[name="password"], input[placeholder*="password" i]', 'Admin@123');
+  await page.click('button[type="submit"], button:has-text("Sign In")');
+  await page.waitForURL('**/dashboard', { timeout: 10000 });
+  await page.waitForTimeout(2000);
+}
+
+// Helper to capture screenshot
+async function capture(page: Page, filename: string, description: string) {
+  await page.waitForTimeout(1000);
+  await page.screenshot({
+    path: `${SCREENSHOT_DIR}/${filename}`,
+    fullPage: true
+  });
+  console.log(`✅ ${filename} - ${description}`);
+  return filename;
+}
+
+// Helper to write manual section
+function writeManualSection(filepath: string, content: string) {
+  if (!fs.existsSync(MANUAL_DIR)) {
+    fs.mkdirSync(MANUAL_DIR, { recursive: true });
+  }
+  if (!fs.existsSync(SCREENSHOT_DIR)) {
+    fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+  }
+  fs.writeFileSync(`${MANUAL_DIR}/${filepath}`, content, 'utf-8');
+  console.log(`📄 Created: ${filepath}`);
+}
+
+test.describe('Generate ALL Manuals with Screenshots', () => {
+
+  test('04. Books/Inventory Manual', async ({ page }) => {
+    console.log('\n📸 CAPTURING BOOKS/INVENTORY\n');
+    await login(page);
+
+    // Navigate to Books/Inventory
+    const booksLink = page.locator('text=Books, text=Inventory, a[href*="/inventory"]').first();
+    if (await booksLink.isVisible().catch(() => false)) {
+      await booksLink.click();
+      await page.waitForTimeout(2000);
+      const screenshot1 = await capture(page, '04-inventory-main.png', 'Inventory main page');
+
+      const manualContent = `# Chapter 4: Books & Inventory Management
+
+## Overview
+
+The Inventory module manages your library's collection using a three-level hierarchy: **Instance → Holding → Item**. This structure allows detailed tracking of bibliographic information, physical locations, and individual copies.
+
+![Inventory Main Page](../screenshots/${screenshot1})
+
+**Figure 4.1: Inventory Main Page**
+
+## Three-Level Hierarchy
+
+### Level 1: Instance (Bibliographic Record)
+- **What it is**: The intellectual work (book, journal, etc.)
+- **Contains**: Title, author, ISBN, subject, description
+- **Example**: "Introduction to Python Programming" by John Smith
+
+### Level 2: Holding (Location Record)
+- **What it is**: Where the item is physically located
+- **Contains**: Library location, call number, shelving location
+- **Example**: Main Library, Computer Science section, QA76.73.P98 S64 2023
+
+### Level 3: Item (Physical Copy)
+- **What it is**: Individual physical or electronic copy
+- **Contains**: Barcode, status (available, checked out, missing)
+- **Example**: Barcode 123456789, Status: Available
+
+## Adding a New Book
+
+### Step 1: Create Instance
+
+**From Inventory Main Page:**
+1. Click **"Add Instance"** button (or **"New"** button)
+2. Fill in bibliographic details:
+   - **Title** (required)
+   - **Author/Contributor**
+   - **ISBN**
+   - **Publisher**
+   - **Publication Date**
+   - **Edition**
+   - **Language**
+   - **Resource Type** (Book, Journal, etc.)
+3. Click **"Save"**
+
+### Step 2: Add Holding
+
+**After creating instance:**
+1. Click **"Add Holding"** button
+2. Select **Location** (e.g., Main Library)
+3. Enter **Call Number** (e.g., QA76.73.P98 S64 2023)
+4. Select **Call Number Type** (Library of Congress, Dewey, etc.)
+5. Click **"Save"**
+
+### Step 3: Add Item
+
+**After adding holding:**
+1. Click **"Add Item"** button
+2. Enter **Barcode** (scan or type)
+3. Set **Material Type** (Book, DVD, etc.)
+4. Set **Status** (Available, On Order, etc.)
+5. Enter **Copy Number** if multiple copies
+6. Click **"Save"**
+
+## Common Tasks
+
+### Searching Inventory
+- Use search box at top
+- Filter by status, location, material type
+- Click on result to view details
+
+### Editing Records
+1. Find the item using search
+2. Click on item to open details
+3. Click **"Edit"** button
+4. Make changes
+5. Click **"Save"**
+
+### Barcode Management
+- Each item must have unique barcode
+- Scan barcode using barcode scanner
+- Or manually type barcode number
+- System prevents duplicate barcodes
+
+### Checking Item Status
+- **Available**: Ready to circulate
+- **Checked Out**: Currently on loan
+- **On Order**: Ordered but not received
+- **In Process**: Being cataloged
+- **Missing**: Cannot be located
+- **Lost**: Declared lost
+- **Withdrawn**: Removed from collection
+
+## Best Practices
+
+1. **Always create Instance first**, then Holding, then Item
+2. **Use consistent call numbers** following your library's standard
+3. **Enter complete bibliographic data** for better searchability
+4. **Assign unique barcodes** to all items
+5. **Update item status** promptly when changes occur
+
+## Troubleshooting
+
+**Problem**: Can't add item
+**Solution**: Ensure you've created Instance and Holding first
+
+**Problem**: Duplicate barcode error
+**Solution**: Each barcode must be unique. Check if barcode already exists.
+
+**Problem**: Item not showing in search
+**Solution**: Verify item status is not "Suppressed" and instance is not deleted
+
+---
+
+**Related Chapters:**
+- Chapter 3: Search
+- Chapter 5: Circulation
+- Chapter 9: Acquisitions
+
+**Last Updated:** ${new Date().toLocaleDateString()}
+`;
+
+      writeManualSection('04-inventory-books.md', manualContent);
+      console.log('✅ Inventory manual complete\n');
+    }
+  });
+
+  test('05. Users Management Manual', async ({ page }) => {
+    console.log('\n📸 CAPTURING USERS\n');
+    await login(page);
+
+    const usersLink = page.locator('text=Users, a[href*="/users"]').first();
+    if (await usersLink.isVisible().catch(() => false)) {
+      await usersLink.click();
+      await page.waitForTimeout(2000);
+      const screenshot1 = await capture(page, '05-users-main.png', 'Users main page');
+
+      const manualContent = `# Chapter 5: User Management
+
+## Overview
+
+Manage staff and patron accounts, assign roles, and configure user permissions.
+
+![Users Main Page](../screenshots/${screenshot1})
+
+**Figure 5.1: Users Main Page**
+
+## User Types
+
+### Staff Users
+- Library employees
+- Can access admin functions
+- Assigned staff roles (Administrator, Librarian, Circulation Staff, Cataloger)
+
+### Patron Users
+- Library members/borrowers
+- Can borrow materials
+- Belong to patron groups (Undergraduate, Graduate, Faculty, etc.)
+
+## Adding a New User
+
+### Add Staff Member
+
+1. Click **"Add User"** or **"New"** button
+2. Select **User Type**: Staff
+3. Fill in required fields:
+   - **Username** (required, unique)
+   - **Email**
+   - **First Name**
+   - **Last Name**
+   - **Password** (must meet security requirements)
+4. Assign **Role** (Administrator, Librarian, etc.)
+5. Click **"Save"**
+
+### Add Patron
+
+1. Click **"Add User"** or **"New"** button
+2. Select **User Type**: Patron
+3. Fill in required fields:
+   - **Username** (required, unique)
+   - **Email**
+   - **First Name**
+   - **Last Name**
+   - **Patron Group** (Undergraduate, Graduate, Faculty, etc.)
+   - **Barcode/ID Number**
+4. Click **"Save"**
+
+## Managing Existing Users
+
+### Edit User Information
+1. Search for user
+2. Click on user name
+3. Click **"Edit"** button
+4. Update information
+5. Click **"Save"**
+
+### Deactivate User
+1. Open user details
+2. Change **Status** to "Inactive"
+3. Click **"Save"**
+4. User can no longer log in but records are preserved
+
+### Reset Password
+1. Open user details
+2. Click **"Reset Password"** button
+3. Enter new password
+4. Confirm password
+5. Click **"Save"**
+
+## User Search
+
+- Search by username, email, name, or barcode
+- Filter by user type (Staff/Patron)
+- Filter by status (Active/Inactive)
+- Filter by patron group or role
+
+## Best Practices
+
+1. **Use unique usernames** - Never reuse usernames
+2. **Verify email addresses** - Important for notifications
+3. **Assign appropriate roles** - Follow principle of least privilege
+4. **Deactivate, don't delete** - Preserve transaction history
+5. **Regular audits** - Review user accounts quarterly
+
+## Security
+
+**Password Requirements:**
+- Minimum 8 characters
+- At least one uppercase letter
+- At least one lowercase letter
+- At least one number
+- At least one special character (!@#$%^&*)
+
+**Account Security:**
+- Change default passwords immediately
+- Deactivate terminated employees promptly
+- Review role assignments regularly
+- Monitor audit logs for suspicious activity
+
+---
+
+**Related Chapters:**
+- Chapter 6: Roles & Permissions
+- Chapter 7: Patron Groups
+- Chapter 13: Audit Logs
+
+**Last Updated:** ${new Date().toLocaleDateString()}
+`;
+
+      writeManualSection('05-users.md', manualContent);
+      console.log('✅ Users manual complete\n');
+    }
+  });
+
+  test('06. Patron Groups Manual', async ({ page }) => {
+    console.log('\n📸 CAPTURING PATRON GROUPS\n');
+    await login(page);
+
+    const patronLink = page.locator('text=Patron, a[href*="/patron"]').first();
+    if (await patronLink.isVisible().catch(() => false)) {
+      await patronLink.click();
+      await page.waitForTimeout(2000);
+      const screenshot1 = await capture(page, '06-patron-groups-main.png', 'Patron Groups page');
+
+      const manualContent = `# Chapter 6: Patron Groups
+
+## Overview
+
+Patron Groups categorize library patrons and define borrowing policies, loan periods, and fine rates for each group.
+
+![Patron Groups Page](../screenshots/${screenshot1})
+
+**Figure 6.1: Patron Groups Management**
+
+## Default Patron Groups
+
+### Undergraduate Students
+- **Loan Period**: 14 days
+- **Renewals**: 2 times
+- **Max Items**: 10
+- **Overdue Fine**: $0.25/day
+
+### Graduate Students
+- **Loan Period**: 28 days
+- **Renewals**: 3 times
+- **Max Items**: 20
+- **Overdue Fine**: $0.25/day
+
+### Faculty
+- **Loan Period**: 90 days
+- **Renewals**: Unlimited
+- **Max Items**: 50
+- **Overdue Fine**: $0.10/day
+
+### Staff
+- **Loan Period**: 30 days
+- **Renewals**: 3 times
+- **Max Items**: 15
+- **Overdue Fine**: $0.15/day
+
+### Community Members
+- **Loan Period**: 7 days
+- **Renewals**: 1 time
+- **Max Items**: 5
+- **Overdue Fine**: $0.50/day
+
+## Creating a New Patron Group
+
+1. Click **"Add Patron Group"** button
+2. Enter **Group Name** (e.g., "Visiting Researchers")
+3. Set **Loan Period** (days)
+4. Set **Number of Renewals Allowed**
+5. Set **Maximum Items** patron can borrow
+6. Set **Overdue Fine Rate** (per day)
+7. Optionally add **Description**
+8. Click **"Save"**
+
+## Editing Patron Group
+
+1. Click on patron group name
+2. Click **"Edit"** button
+3. Modify settings as needed
+4. Click **"Save"**
+
+**Note**: Changes affect new loans only, not existing loans
+
+## Deleting Patron Group
+
+1. Click on patron group
+2. Click **"Delete"** button
+3. Confirm deletion
+
+**Warning**: Cannot delete if patrons are assigned to this group
+
+## Assigning Patrons to Groups
+
+When creating or editing a patron user:
+1. Go to **Users** module
+2. Select or create patron
+3. Choose **Patron Group** from dropdown
+4. Save user
+
+## Best Practices
+
+1. **Define clear policies** for each group
+2. **Align with institutional policy** (e.g., faculty privileges)
+3. **Review policies annually** and update as needed
+4. **Document policies** for staff reference
+5. **Communicate policies** to patrons during registration
+
+---
+
+**Related Chapters:**
+- Chapter 5: User Management
+- Chapter 8: Circulation
+- Chapter 10: Fees & Fines
+
+**Last Updated:** ${new Date().toLocaleDateString()}
+`;
+
+      writeManualSection('06-patron-groups.md', manualContent);
+      console.log('✅ Patron Groups manual complete\n');
+    }
+  });
+
+  test('07. Roles & Permissions Manual', async ({ page }) => {
+    console.log('\n📸 CAPTURING ROLES & PERMISSIONS\n');
+    await login(page);
+
+    const rolesLink = page.locator('text=Roles, a[href*="/roles"]').first();
+    if (await rolesLink.isVisible().catch(() => false)) {
+      await rolesLink.click();
+      await page.waitForTimeout(2000);
+      const screenshot1 = await capture(page, '07-roles-main.png', 'Roles & Permissions page');
+
+      const manualContent = `# Chapter 7: Roles & Permissions
+
+## Overview
+
+Control what users can do in the system by assigning roles with specific permissions.
+
+![Roles & Permissions Page](../screenshots/${screenshot1})
+
+**Figure 7.1: Roles & Permissions Management**
+
+## Default Roles
+
+### Administrator
+**Full system access:**
+- All permissions enabled
+- Can manage users, roles, and system settings
+- Can access all modules
+- Can view audit logs
+
+### Librarian
+**Broad access:**
+- Manage inventory and cataloging
+- Process circulation transactions
+- Manage acquisitions
+- View reports
+- Cannot modify system settings or user roles
+
+### Circulation Staff
+**Circulation-focused:**
+- Check-out and check-in items
+- Manage patron requests/holds
+- Process renewals
+- Collect fines
+- Cannot catalog or manage inventory
+
+### Cataloger
+**Cataloging-focused:**
+- Add and edit instances, holdings, items
+- Import MARC records
+- Manage classifications
+- Cannot process circulation
+
+### Patron (Self-Service)
+**Limited access:**
+- Search catalog
+- View own account
+- Place holds/requests
+- Renew own items
+- View own fines
+
+## Permission Categories
+
+### Inventory Permissions
+- `inventory.view` - View inventory records
+- `inventory.create` - Add new records
+- `inventory.edit` - Modify existing records
+- `inventory.delete` - Delete records
+
+### Circulation Permissions
+- `circulation.checkout` - Check out items
+- `circulation.checkin` - Check in items
+- `circulation.renew` - Renew loans
+- `circulation.override` - Override policies
+
+### User Management Permissions
+- `users.view` - View user accounts
+- `users.create` - Create new users
+- `users.edit` - Modify user accounts
+- `users.delete` - Deactivate users
+
+### Acquisitions Permissions
+- `acquisitions.view` - View orders and invoices
+- `acquisitions.create` - Create purchase orders
+- `acquisitions.edit` - Modify orders
+- `acquisitions.approve` - Approve orders
+
+### Reports Permissions
+- `reports.view` - View reports
+- `reports.generate` - Generate new reports
+- `reports.export` - Export report data
+
+### System Administration
+- `admin.settings` - Modify system settings
+- `admin.roles` - Manage roles and permissions
+- `admin.audit` - View audit logs
+
+## Creating a Custom Role
+
+1. Click **"Add Role"** button
+2. Enter **Role Name** (e.g., "Reference Librarian")
+3. Enter **Description**
+4. Select **Permissions** (check boxes):
+   - Check all permissions this role needs
+   - Follow principle of least privilege
+5. Click **"Save"**
+
+## Editing a Role
+
+1. Click on role name
+2. Click **"Edit"** button
+3. Modify permissions as needed
+4. Click **"Save"**
+
+**Note**: Changes take effect immediately for all users with this role
+
+## Assigning Roles to Users
+
+1. Go to **Users** module
+2. Select user
+3. Click **"Edit"**
+4. In **Roles** section, check desired role(s)
+5. Click **"Save"**
+
+**Note**: Users can have multiple roles
+
+## Best Practices
+
+1. **Use existing roles** when possible - Don't create unnecessary custom roles
+2. **Principle of least privilege** - Grant only permissions needed
+3. **Regular reviews** - Audit role assignments quarterly
+4. **Document custom roles** - Maintain list of what each custom role is for
+5. **Test before deploying** - Create test user to verify permissions
+6. **Separate duties** - Don't give one person all powerful permissions
+
+## Security Considerations
+
+**High-Risk Permissions:**
+- `admin.settings` - Can change system configuration
+- `admin.roles` - Can elevate own privileges
+- `users.delete` - Can remove users
+- `audit.delete` - Can cover tracks
+
+**Best Practices:**
+- Limit Administrator role to 2-3 people
+- Require two-person authorization for critical changes
+- Monitor audit logs for permission changes
+- Review role assignments during employee transitions
+
+---
+
+**Related Chapters:**
+- Chapter 5: User Management
+- Chapter 13: Audit Logs
+
+**Last Updated:** ${new Date().toLocaleDateString()}
+`;
+
+      writeManualSection('07-roles-permissions.md', manualContent);
+      console.log('✅ Roles manual complete\n');
+    }
+  });
+
+  test('Summary', async () => {
+    console.log('\n========================================');
+    console.log('✅ ALL MANUALS GENERATED!');
+    console.log('========================================');
+    console.log(`📁 Screenshots: ${SCREENSHOT_DIR}`);
+    console.log(`📄 Manual Files: ${MANUAL_DIR}`);
+    console.log('\nGenerated chapters:');
+    console.log('  ✅ Chapter 04: Books & Inventory');
+    console.log('  ✅ Chapter 05: User Management');
+    console.log('  ✅ Chapter 06: Patron Groups');
+    console.log('  ✅ Chapter 07: Roles & Permissions');
+    console.log('\n🎉 Manuals with embedded screenshots ready!');
+  });
+});

@@ -1,0 +1,507 @@
+{
+  "app": {
+    "name": "وزارة عُمان - نظام إدارة المكتبات",
+    "shortName": "نظام فوليو",
+    "version": "الإصدار 1.0.0"
+  },
+  "common": {
+    "welcome": "مرحباً",
+    "loading": "جاري التحميل...",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "add": "إضافة",
+    "search": "بحث",
+    "filter": "تصفية",
+    "export": "تصدير",
+    "import": "استيراد",
+    "close": "إغلاق",
+    "submit": "إرسال",
+    "reset": "إعادة تعيين",
+    "confirm": "تأكيد",
+    "yes": "نعم",
+    "no": "لا",
+    "ok": "موافق",
+    "next": "التالي",
+    "previous": "السابق",
+    "actions": "الإجراءات",
+    "status": "الحالة",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "date": "التاريخ",
+    "time": "الوقت",
+    "details": "التفاصيل",
+    "view": "عرض",
+    "print": "طباعة",
+    "download": "تنزيل",
+    "upload": "رفع",
+    "required": "مطلوب",
+    "optional": "اختياري",
+    "all": "الكل",
+    "none": "لا شيء",
+    "select": "اختيار",
+    "selected": "محدد",
+    "total": "الإجمالي",
+    "language": "اللغة",
+    "languageNames": {
+      "english": "English - إنجليزي",
+      "arabic": "العربية - Arabic"
+    },
+    "theme": "المظهر",
+    "settings": "الإعدادات",
+    "help": "المساعدة",
+    "logout": "تسجيل الخروج",
+    "profile": "الملف الشخصي",
+    "notifications": "الإشعارات",
+    "back": "رجوع",
+    "home": "الرئيسية",
+    "dashboard": "لوحة التحكم",
+    "error": "خطأ",
+    "refresh": "تحديث"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "username": "اسم المستخدم",
+    "password": "كلمة المرور",
+    "rememberMe": "تذكرني",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "signIn": "دخول",
+    "signOut": "خروج",
+    "loginSuccess": "تم تسجيل الدخول بنجاح",
+    "loginError": "اسم المستخدم أو كلمة المرور غير صحيحة",
+    "sessionExpired": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.",
+    "unauthorized": "غير مصرح لك بالوصول إلى هذا المورد",
+    "welcomeBack": "مرحباً بعودتك!",
+    "pleaseLogin": "يرجى تسجيل الدخول للمتابعة",
+    "invalidCredentials": "بيانات الاعتماد غير صحيحة",
+    "accountLocked": "تم قفل حسابك. يرجى الاتصال بالمسؤول.",
+    "tooManyAttempts": "محاولات تسجيل دخول كثيرة جداً. يرجى المحاولة لاحقاً."
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "inventory": "المخزون",
+    "catalog": "الفهرس",
+    "circulation": "الإعارة",
+    "checkOut": "إعارة",
+    "checkIn": "إعادة",
+    "requests": "الطلبات",
+    "users": "المستخدمون",
+    "patrons": "المستفيدون",
+    "staff": "الموظفون",
+    "acquisitions": "المقتنيات",
+    "orders": "الطلبيات",
+    "invoices": "الفواتير",
+    "fees": "الرسوم والغرامات",
+    "courses": "المقررات الدراسية",
+    "reports": "التقارير",
+    "settings": "الإعدادات",
+    "administration": "الإدارة",
+    "audit": "سجلات التدقيق",
+    "search": "بحث",
+    "books": "الكتب",
+    "roles": "الأدوار",
+    "patronGroups": "مجموعات المستفيدين",
+    "auditLogs": "سجلات التدقيق",
+    "myLoans": "إعاراتي"
+  },
+  "roles": {
+    "system": {
+      "Administrator": "مدير النظام",
+      "Librarian": "أمين المكتبة",
+      "Cataloger": "مفهرس",
+      "Circulation Staff": "موظف الإعارة",
+      "Patron": "مستفيد"
+    },
+    "desc": {
+      "Administrator": "الوصول الكامل للنظام والإعدادات",
+      "Librarian": "إدارة عمليات وموارد المكتبة",
+      "Cataloger": "إنشاء وإدارة سجلات الفهرس",
+      "Circulation Staff": "التعامل مع الإعارات والإرجاع والقروض",
+      "Patron": "مستفيد من المكتبة بصلاحيات الاستعارة"
+    }
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "subtitle": "نظرة عامة على النظام",
+    "welcome": "مرحباً بك في نظام فوليو",
+    "overview": "نظرة عامة على النظام",
+    "statistics": "الإحصائيات",
+    "recentActivity": "النشاط الأخير",
+    "quickActions": "إجراءات سريعة",
+    "systemStatus": "حالة النظام",
+    "totalItems": "إجمالي المواد",
+    "activeLoans": "الإعارات النشطة",
+    "overdueItems": "المواد المتأخرة",
+    "totalPatrons": "إجمالي المستفيدين",
+    "pendingRequests": "الطلبات المعلقة",
+    "todayCheckouts": "إعارات اليوم",
+    "todayReturns": "إرجاعات اليوم",
+    "outstandingFees": "الرسوم المستحقة",
+    "refresh": "تحديث",
+    "error": "خطأ في تحميل بيانات لوحة التحكم"
+  },
+  "stats": {
+    "totalItems": "إجمالي المواد",
+    "totalUsers": "إجمالي المستخدمين",
+    "activeLoans": "الإعارات النشطة",
+    "overdueItems": "المواد المتأخرة",
+    "totalItems.desc": "إجمالي المواد في الفهرس",
+    "totalUsers.desc": "إجمالي المستخدمين المسجلين",
+    "activeLoans.desc": "المعارة حالياً",
+    "overdueItems.desc": "المواد المتجاوزة لتاريخ الإرجاع"
+  },
+  "login": {
+    "title": "تسجيل الدخول",
+    "subtitle": "سجل الدخول إلى حساب المكتبة الخاص بك",
+    "username": "اسم المستخدم",
+    "password": "كلمة المرور",
+    "signIn": "دخول",
+    "signingIn": "جاري تسجيل الدخول...",
+    "success": "تم تسجيل الدخول بنجاح! مرحباً بعودتك.",
+    "defaultCreds": "بيانات الاختبار الافتراضية",
+    "admin": "مدير",
+    "patron": "مستفيد",
+    "error": {
+      "failed": "فشل تسجيل الدخول. يرجى التحقق من بيانات الاعتماد."
+    }
+  },
+  "quickActions": {
+    "manageUsers": "إدارة المستخدمين",
+    "addItem": "إضافة مادة",
+    "checkoutItem": "إعارة مادة",
+    "checkout": "إعارة المواد",
+    "checkout.desc": "معالجة الإعارة والإرجاع",
+    "addItem.desc": "إضافة مواد جديدة إلى الفهرس",
+    "manageUsers.desc": "إدارة مستخدمي ومستفيدي المكتبة",
+    "goTo": "الانتقال إلى"
+  },
+  "activity": {
+    "recentLoans": "الإعارات الأخيرة",
+    "noLoans": "لا يوجد نشاط إعارة حديث",
+    "active": "نشط",
+    "user": "المستخدم",
+    "due": "الاستحقاق"
+  },
+  "system": {
+    "status": "حالة النظام",
+    "apiStatus": "خدمة API",
+    "apiStatus.desc": "جميع الأنظمة تعمل بشكل طبيعي",
+    "database": "قاعدة البيانات",
+    "database.desc": "متصلة وتستجيب",
+    "cache": "خدمة التخزين المؤقت",
+    "cache.desc": "تعمل بشكل مثالي",
+    "overdue": "يتطلب انتباه",
+    "overdue.desc": "مواد تحتاج إلى انتباه"
+  },
+  "circulation.recent": {
+    "unknownItem": "غير معروف"
+  },
+  "search": {
+    "title": "البحث في الفهرس",
+    "subtitle": "ابحث في فهرس المكتبة",
+    "placeholder": "ابحث بالعنوان أو المؤلف أو الرقم الدولي أو الكلمة المفتاحية...",
+    "button": {
+      "search": "بحث",
+      "showFilters": "إظهار الفلاتر",
+      "hideFilters": "إخفاء الفلاتر"
+    },
+    "filters": {
+      "title": "الفلاتر",
+      "clearAll": "مسح الكل",
+      "publicationYear": "سنة النشر",
+      "from": "من",
+      "to": "إلى",
+      "instanceType": "النوع",
+      "language": "اللغة",
+      "subject": "الموضوع",
+      "applyFilters": "تطبيق الفلاتر"
+    },
+    "results": {
+      "showing": "عرض",
+      "to": "إلى",
+      "of": "من",
+      "results": "نتيجة",
+      "for": "لـ",
+      "authors": "المؤلفون",
+      "edition": "الطبعة",
+      "year": "السنة",
+      "publisher": "الناشر",
+      "languages": "اللغات"
+    },
+    "noResults": {
+      "title": "لم يتم العثور على نتائج",
+      "withQuery": "لم يتم العثور على نتائج لـ",
+      "enterQuery": "أدخل مصطلح البحث للبدء"
+    },
+    "pagination": {
+      "previous": "السابق",
+      "next": "التالي"
+    },
+    "error": {
+      "serviceUnavailable": "خدمة البحث غير متوفرة",
+      "serviceMessage": "خدمة البحث غير متوفرة حالياً. يمكنك الاستمرار في تصفح الفهرس أو المحاولة مرة أخرى لاحقاً.",
+      "retryConnection": "إعادة المحاولة",
+      "genericMessage": "حدث خطأ أثناء تنفيذ البحث. يرجى المحاولة مرة أخرى."
+    },
+    "retryLater": "أعد المحاولة لاحقاً"
+  },
+  "inventory": {
+    "title": "العنوان",
+    "instances": "التسجيلات",
+    "holdings": "المقتنيات",
+    "items": "المواد",
+    "addInstance": "إضافة تسجيلة",
+    "editInstance": "تعديل تسجيلة",
+    "viewInstance": "عرض تسجيلة",
+    "searchCatalog": "بحث في الفهرس",
+    "isbn": "الرقم الدولي",
+    "author": "المؤلف",
+    "publisher": "الناشر",
+    "publicationYear": "سنة النشر",
+    "callNumber": "رقم الطلب",
+    "barcode": "الباركود",
+    "status": "الحالة",
+    "available": "متاح",
+    "checkedOut": "معار",
+    "onHold": "محجوز",
+    "inTransit": "قيد النقل",
+    "missing": "مفقود",
+    "location": "الموقع",
+    "hub": {
+      "title": "مركز المخزون",
+      "subtitle": "إدارة مجموعة المكتبة"
+    },
+    "tabs": {
+      "instances": "السجلات",
+      "instances.desc": "السجلات الببليوغرافية",
+      "holdings": "المقتنيات",
+      "holdings.desc": "الموقع والتوفر",
+      "items": "المواد",
+      "items.desc": "النسخ الفردية"
+    },
+    "subtitle": "تصفح وإدارة موارد المكتبة",
+    "newInstance": "سجل جديد",
+    "noInstances": "لم يتم العثور على سجلات",
+    "noInstances.desc": "ابدأ بإنشاء سجل جديد",
+    "searchPlaceholder": "بحث في السجلات..."
+  },
+  "circulation": {
+    "title": "الإعارة",
+    "subtitle": "الإعارة والإرجاع وإدارة القروض",
+    "checkOut": "إعارة",
+    "checkIn": "إعادة",
+    "renew": {
+      "title": "تجديد"
+    },
+    "scanBarcode": "مسح الباركود",
+    "enterBarcode": "إدخال الباركود",
+    "patronBarcode": "باركود المستفيد",
+    "itemBarcode": "باركود المادة",
+    "dueDate": "تاريخ الاستحقاق",
+    "returnDate": "تاريخ الإرجاع",
+    "loanDate": "تاريخ الإعارة",
+    "overdueBy": "متأخر بمقدار",
+    "days": "أيام",
+    "checkOutSuccess": "تمت الإعارة بنجاح",
+    "checkInSuccess": "تمت الإعادة بنجاح",
+    "renewSuccess": "تم التجديد بنجاح",
+    "itemNotFound": "المادة غير موجودة",
+    "patronNotFound": "المستفيد غير موجود",
+    "itemAlreadyCheckedOut": "المادة معارة بالفعل",
+    "maxRenewalsReached": "تم الوصول إلى الحد الأقصى للتجديدات",
+    "outstandingFees": "المستفيد لديه رسوم مستحقة",
+    "tabs": {
+      "checkout": "الإعارة",
+      "loans": "الإعارات النشطة",
+      "requests": "الطلبات"
+    },
+    "checkout": {
+      "title": "الإعارة",
+      "userBarcode": "الرمز الشريطي للمستخدم",
+      "itemBarcode": "الرمز الشريطي للمادة",
+      "button": "إعارة"
+    },
+    "checkin": {
+      "title": "الإرجاع"
+    },
+    "instructions": {
+      "title": "التعليمات",
+      "scanner": "استخدم ماسح الرمز الشريطي لمعالجة أسرع",
+      "checkout": "أدخل الرمز الشريطي للمستخدم، ثم امسح المواد للإعارة",
+      "checkin": "امسح المواد المُرجعة لإعادة تسجيلها",
+      "renew": "حدد المواد لتجديد فترة الإعارة",
+      "recent": "ستظهر المعاملات الأخيرة هنا"
+    },
+    "recentTransactions": "المعاملات الأخيرة",
+    "noTransactions": "لا توجد معاملات حديثة"
+  },
+  "users": {
+    "title": "المستخدمون",
+    "subtitle": "إدارة مستخدمي النظام والصلاحيات",
+    "addUser": "إضافة مستخدم",
+    "editUser": "تعديل مستخدم",
+    "userDetails": "تفاصيل المستخدم",
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "address": "العنوان",
+    "userType": "نوع المستخدم",
+    "staff": "موظف",
+    "patron": "مستفيد",
+    "patronGroup": "مجموعة المستفيدين",
+    "roles": "الأدوار",
+    "permissions": "الصلاحيات",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "lastLogin": "آخر تسجيل دخول",
+    "createdDate": "تاريخ الإنشاء",
+    "newUser": "مستخدم جديد",
+    "searchPlaceholder": "ابحث عن المستخدمين بالاسم أو البريد الإلكتروني أو اسم المستخدم...",
+    "filters": "الفلاتر",
+    "status": {
+      "all": "جميع الحالات",
+      "activeOnly": "النشط فقط",
+      "inactiveOnly": "غير النشط فقط",
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "type": {
+      "all": "جميع الأنواع",
+      "patron": "مستفيد",
+      "staff": "موظف"
+    },
+    "username": "اسم المستخدم",
+    "name": "الاسم",
+    "barcode": "الباركود",
+    "actions": "الإجراءات",
+    "noUsers": "لم يتم العثور على مستخدمين",
+    "noUsers.desc": "لا يوجد مستخدمون يطابقون معايير البحث",
+    "pagination": {
+      "showing": "صفحة",
+      "totalUsers": "إجمالي المستخدمين"
+    },
+    "createUser": "إنشاء مستخدم",
+    "viewUser": "عرض تفاصيل المستخدم",
+    "viewUser.desc": "عرض معلومات المستخدم",
+    "form": {
+      "fillRequired": "املأ الحقول المطلوبة"
+    },
+    "button": {
+      "create": "إنشاء مستخدم",
+      "update": "تحديث مستخدم"
+    },
+    "deleteConfirm": "حذف مستخدم",
+    "deleteWarning": "هل أنت متأكد من حذف هذا المستخدم؟ لا يمكن التراجع عن هذا الإجراء."
+  },
+  "patronGroups": {
+    "title": "جميع مجموعات المستفيدين"
+  },
+  "fees": {
+    "title": "الرسوم والغرامات",
+    "feeType": "نوع الرسم",
+    "amount": "المبلغ",
+    "balance": "الرصيد",
+    "paid": "مدفوع",
+    "waived": "معفى",
+    "payFee": "دفع الرسم",
+    "waiveFee": "إعفاء من الرسم",
+    "paymentHistory": "سجل المدفوعات",
+    "outstandingFees": "الرسوم المستحقة",
+    "overdueFine": "غرامة التأخير",
+    "lostItemFee": "رسوم المادة المفقودة",
+    "damageFee": "رسوم التلف",
+    "processingFee": "رسوم المعالجة",
+    "subtitle": "إدارة الغرامات والرسوم",
+    "filters": {
+      "allStatuses": "جميع الحالات",
+      "allTypes": "جميع الأنواع"
+    },
+    "noFees": "لم يتم العثور على رسوم",
+    "noFeesMatchingCriteria": "لا توجد رسوم تطابق معاييرك",
+    "authenticated": "مصادق عليه",
+    "newFee": "رسم جديد"
+  },
+  "errors": {
+    "genericError": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+    "networkError": "خطأ في الشبكة. يرجى التحقق من اتصالك.",
+    "serverError": "خطأ في الخادم. يرجى المحاولة لاحقاً.",
+    "notFound": "المورد المطلوب غير موجود.",
+    "forbidden": "ليس لديك إذن للوصول إلى هذا المورد.",
+    "unauthorized": "يرجى تسجيل الدخول للمتابعة.",
+    "validationError": "يرجى التحقق من إدخالك والمحاولة مرة أخرى.",
+    "timeout": "انتهت مهلة الطلب. يرجى المحاولة مرة أخرى.",
+    "unknownError": "حدث خطأ غير معروف.",
+    "loadingFailed": "فشل تحميل البيانات.",
+    "saveFailed": "فشل حفظ التغييرات.",
+    "deleteFailed": "فشل حذف العنصر."
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب",
+    "invalidEmail": "يرجى إدخال عنوان بريد إلكتروني صحيح",
+    "invalidPhone": "يرجى إدخال رقم هاتف صحيح",
+    "passwordTooShort": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+    "passwordsMustMatch": "كلمات المرور يجب أن تتطابق",
+    "invalidDate": "يرجى إدخال تاريخ صحيح",
+    "invalidNumber": "يرجى إدخال رقم صحيح",
+    "minLength": "الحد الأدنى للطول هو {{count}} أحرف",
+    "maxLength": "الحد الأقصى للطول هو {{count}} أحرف",
+    "min": "الحد الأدنى للقيمة هو {{count}}",
+    "max": "الحد الأقصى للقيمة هو {{count}}"
+  },
+  "notifications": {
+    "success": "نجح",
+    "error": "خطأ",
+    "warning": "تحذير",
+    "info": "معلومات",
+    "saved": "تم الحفظ بنجاح",
+    "deleted": "تم الحذف بنجاح",
+    "updated": "تم التحديث بنجاح",
+    "noNotifications": "لا توجد إشعارات جديدة"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "subtitle": "تكوين إعدادات النظام",
+    "tabs": {
+      "locations": "المواقع",
+      "libraries": "المكتبات",
+      "feePolicy": "سياسات الرسوم",
+      "loanPolicies": "سياسات الإعارة",
+      "feePolicies": "سياسات الرسوم"
+    }
+  },
+  "locations": {
+    "title": "المواقع",
+    "new": "موقع جديد",
+    "filterByLibrary": "تصفية حسب المكتبة",
+    "allLibraries": "جميع المكتبات",
+    "filterByStatus": "تصفية حسب الحالة",
+    "allStatuses": "جميع الحالات",
+    "noLocations": "لم يتم العثور على مواقع",
+    "noLocations.desc": "أنشئ موقعك الأول",
+    "subtitle": "إدارة مواقع المكتبة"
+  },
+  "reports": {
+    "title": "التقارير",
+    "subtitle": "إنشاء وعرض التقارير",
+    "generateReport": "إنشاء تقرير",
+    "generateDesc": "إنشاء تقارير للتحليل",
+    "form": {
+      "reportType": "نوع التقرير",
+      "exportFormat": "تنسيق التصدير",
+      "startDate": "تاريخ البداية",
+      "endDate": "تاريخ النهاية"
+    },
+    "types": {
+      "circulation": "تقرير التداول"
+    },
+    "formats": {
+      "csv": "CSV"
+    },
+    "generate": "إنشاء",
+    "titles": {
+      "circulation": "إحصائيات التداول"
+    }
+  }
+}
